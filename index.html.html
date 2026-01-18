@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Loan | Smart Financing</title>
+
+<style>
+:root {
+    --primary:#0A7C5A;
+    --accent:#00C896;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    font-family:Inter, Segoe UI, sans-serif;
+    background:#f8fafc;
+    color:#0f172a;
+}
+
+/* HEADER */
+header {
+    background:white;
+    padding:20px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    position:sticky;
+    top:0;
+}
+
+header img { height:50px; }
+
+nav a {
+    margin-left:30px;
+    text-decoration:none;
+    font-weight:600;
+    color:#0f172a;
+}
+
+nav a:hover { color:var(--primary); }
+
+/* HERO */
+.hero {
+    padding:140px 70px 80px;
+    background:linear-gradient(135deg,#0A7C5A,#00C896);
+    color:white;
+}
+
+.hero-inner {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+}
+
+.hero-content {
+    max-width:600px;
+}
+
+.hero h2 {
+    font-size:56px;
+    line-height:1.1;
+}
+
+.hero p {
+    font-size:20px;
+    opacity:.95;
+    margin-bottom:30px;
+}
+
+/* HERO IMAGE */
+.hero-image {
+    position:relative;
+}
+
+.hero-image img {
+    max-width:420px;
+    width:100%;
+    border-radius:24px;
+    box-shadow:0 40px 80px rgba(0,0,0,.25);
+}
+
+.hero-badge {
+    position:absolute;
+    top:20px;
+    left:20px;
+    background:#FACC15;
+    color:#0f172a;
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:800;
+}
+
+/* TRUST STATS */
+.trust-stats {
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    margin-top:60px;
+    flex-wrap:wrap;
+}
+
+.stat { text-align:center; }
+.stat strong { font-size:28px; }
+.stat span { font-size:14px; opacity:.85; }
+
+/* BUTTON */
+.btn {
+    background:#FACC15;
+    color:#0f172a;
+    padding:16px 36px;
+    border-radius:999px;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+}
+
+/* SECTION */
+section { padding:100px 70px; }
+
+.section-title {
+    font-size:40px;
+    text-align:center;
+    margin-bottom:60px;
+}
+
+/* FORM */
+.form-box {
+    max-width:520px;
+    margin:auto;
+    background:white;
+    padding:45px;
+    border-radius:20px;
+    box-shadow:0 30px 60px rgba(0,0,0,.12);
+}
+
+input, select {
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+}
+
+/* FOOTER */
+footer {
+    background:#020617;
+    color:#94a3b8;
+    padding:40px;
+    text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .hero-inner {
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="easy-loan-logo.png" alt="Easy Loan Logo">
+    <nav>
+        <a href="#apply">Apply</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-content" id="heroText"></div>
+        <div class="hero-image">
+            <span class="hero-badge">✔ Approved in 24 Hours</span>
+            <img src="happy-loan.png" alt="Happy customer">
+        </div>
+    </div>
+
+    <div class="trust-stats">
+        <div class="stat"><strong>50,000+</strong><span>Loans Approved</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Customer Rating</span></div>
+        <div class="stat"><strong>100%</strong><span>Secure Process</span></div>
+    </div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+    <h2 class="section-title">Apply for a Loan</h2>
+    <div class="form-box">
+        <form id="loanForm">
+            <input name="from_name" placeholder="Full Name" required>
+            <input name="reply_to" type="email" placeholder="Email" required>
+            <input name="loan_amount" type="number" placeholder="Loan Amount" required>
+
+            <select name="loan_type">
+                <option>Personal Loan</option>
+                <option>Home Loan</option>
+                <option>Business Loan</option>
+                <option>Car Loan</option>
+            </select>
+
+            <input name="loan_tenure" type="number" placeholder="Tenure (Years)" required>
+
+            <button class="btn" type="submit">Submit Application</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2013 Easy Loan. All Rights Reserved.</p>
+</footer>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+/* INIT EMAILJS */
+(function(){
+    emailjs.init("8lrqMkg3Z6gO7xmQz");
+})();
+
+/* SUBMIT FORM:
+   1) Send to ADMIN (template_a3uykn7)
+   2) Auto-reply to APPLICANT (template_04mhkew)
+*/
+document.getElementById("loanForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    emailjs.sendForm(
+        "service_8njd6bk",
+        "template_a3uykn7",
+        this
+    )
+    .then(() => {
+        return emailjs.sendForm(
+            "service_8njd6bk",
+            "template_04mhkew",
+            this
+        );
+    })
+    .then(() => {
+        alert("✅ Application submitted! Confirmation email sent.");
+        this.reset();
+    })
+    .catch((error) => {
+        alert("❌ Failed to send application.");
+        console.error(error);
+    });
+});
+
+/* A/B TEST HERO */
+const heroVariants = [
+    {
+        h:"Unlock smarter loans,<br>faster approvals.",
+        p:"Simple applications. Transparent rates. Trusted since 2013.",
+        b:"Check Eligibility"
+    },
+    {
+        h:"Get Your Loan Approved<br>in 24 Hours",
+        p:"No collateral. No hidden fees. 100% online process.",
+        b:"Apply in 2 Minutes"
+    }
+];
+
+const v = heroVariants[Math.floor(Math.random() * heroVariants.length)];
+document.getElementById("heroText").innerHTML = `
+    <h2>${v.h}</h2>
+    <p>${v.p}</p>
+    <a href="#apply" class="btn">${v.b}</a>
+`;
+</script>
+
+</body>
+</html>
